@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Tic-Tac-Toe: Power Surge — A cyberpunk-themed strategy game with special abilities and an energy system." />
+  <title>Tic-Tac-Toe: Power Surge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════
+       SETUP SCREEN (pre-game overlay)
+       ═══════════════════════════════════════════════════ -->
+  <div id="setup-screen">
+    <div id="setup-inner">
+
+      <h1 id="setup-title">
+        <span class="title-main">TIC-TAC-TOE</span>
+        <span class="title-sub">POWER SURGE</span>
+      </h1>
+
+      <!-- Step 1: Mode Selection -->
+      <div class="setup-section" id="setup-mode">
+        <p class="setup-heading">SELECT MODE</p>
+        <div class="mode-buttons">
+          <button class="mode-btn" id="btn-mode-multi" data-mode="multi">
+            <span class="mode-icon">⚔</span>
+            <span class="mode-label">MULTIPLAYER</span>
+          </button>
+          <button class="mode-btn" id="btn-mode-single" data-mode="single">
+            <span class="mode-icon">🤖</span>
+            <span class="mode-label">VS COMPUTER</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Player Names -->
+      <div class="setup-section" id="setup-names">
+        <p class="setup-heading">ENTER CALLSIGNS</p>
+        <div class="name-inputs">
+          <div class="name-group">
+            <label class="name-label" for="input-name-x">PLAYER X</label>
+            <input type="text" id="input-name-x" class="name-input" maxlength="12" placeholder="Enter name..." autocomplete="off" />
+          </div>
+          <div class="name-group" id="name-group-o">
+            <label class="name-label" for="input-name-o">PLAYER O</label>
+            <input type="text" id="input-name-o" class="name-input" maxlength="12" placeholder="Enter name..." autocomplete="off" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Color Pickers -->
+      <div class="setup-section" id="setup-colors">
+        <p class="setup-heading">CHOOSE COLORS</p>
+        <div class="color-pickers">
+          <div class="color-group">
+            <span class="color-preview" id="preview-x">X</span>
+            <label class="color-label" for="color-x" id="color-label-x">PLAYER X</label>
+            <input type="color" id="color-x" class="color-input" value="#00f0ff" />
+          </div>
+          <div class="color-group">
+            <span class="color-preview" id="preview-o">O</span>
+            <label class="color-label" for="color-o" id="color-label-o">PLAYER O</label>
+            <input type="color" id="color-o" class="color-input" value="#ff00e5" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Start Button -->
+      <button id="start-btn" class="neon-btn">⚡ START GAME</button>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+       GAME CONTAINER
+       ═══════════════════════════════════════════════════ -->
+  <div id="game-container" class="hidden">
+
+    <!-- ═══════ TITLE ═══════ -->
+    <h1 id="game-title">
+      <span class="title-main">TIC-TAC-TOE</span>
+      <span class="title-sub">POWER SURGE</span>
+    </h1>
+
+    <!-- ═══════ HUD — Turn Indicator ═══════ -->
+    <div id="hud">
+      <div id="turn-indicator">
+        <span id="turn-label">TURN:</span>
+        <span id="turn-player" class="glow-x">PLAYER X</span>
+      </div>
+      <div id="status-message"></div>
+    </div>
+
+    <!-- ═══════ Ability Mode Banner ═══════ -->
+    <div id="ability-banner" class="hidden">
+      <span id="ability-banner-text">SELECT A TARGET</span>
+      <button id="cancel-ability-btn">✕ CANCEL</button>
+    </div>
+
+    <!-- ═══════ GAME BOARD ═══════ -->
+    <div id="board">
+      <div class="cell" data-index="0"></div>
+      <div class="cell" data-index="1"></div>
+      <div class="cell" data-index="2"></div>
+      <div class="cell" data-index="3"></div>
+      <div class="cell" data-index="4"></div>
+      <div class="cell" data-index="5"></div>
+      <div class="cell" data-index="6"></div>
+      <div class="cell" data-index="7"></div>
+      <div class="cell" data-index="8"></div>
+    </div>
+
+    <!-- ═══════ PLAYER PANELS ═══════ -->
+    <div id="players-panel">
+
+      <!-- Player X Panel -->
+      <div class="player-card player-x-card" id="player-x-panel">
+        <div class="player-header">
+          <span class="player-icon glow-x">X</span>
+          <span class="player-name" id="panel-name-x">PLAYER X</span>
+        </div>
+        <div class="energy-section">
+          <span class="energy-label">ENERGY</span>
+          <div class="energy-bar-container">
+            <div class="energy-bar energy-bar-x" id="energy-bar-x" style="width: 0%;"></div>
+          </div>
+          <span class="energy-value" id="energy-value-x">0</span>
+        </div>
+        <div class="abilities-section">
+          <button class="ability-btn ability-overwrite" id="btn-overwrite-x" data-player="X" data-ability="overwrite" disabled>
+            <span class="ability-icon">⚡</span>
+            <span class="ability-name">OVERWRITE</span>
+            <span class="ability-cost">3 ⚡</span>
+          </button>
+          <button class="ability-btn ability-lockdown" id="btn-lockdown-x" data-player="X" data-ability="lockdown" disabled>
+            <span class="ability-icon">🛡️</span>
+            <span class="ability-name">LOCKDOWN</span>
+            <span class="ability-cost">2 ⚡</span>
+          </button>
+          <button class="ability-btn ability-void" id="btn-void-x" data-player="X" data-ability="void" disabled>
+            <span class="ability-icon">🌀</span>
+            <span class="ability-name">THE VOID</span>
+            <span class="ability-cost">4 ⚡</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Player O Panel -->
+      <div class="player-card player-o-card" id="player-o-panel">
+        <div class="player-header">
+          <span class="player-icon glow-o">O</span>
+          <span class="player-name" id="panel-name-o">PLAYER O</span>
+        </div>
+        <div class="energy-section">
+          <span class="energy-label">ENERGY</span>
+          <div class="energy-bar-container">
+            <div class="energy-bar energy-bar-o" id="energy-bar-o" style="width: 0%;"></div>
+          </div>
+          <span class="energy-value" id="energy-value-o">0</span>
+        </div>
+        <div class="abilities-section" id="abilities-o-section">
+          <button class="ability-btn ability-overwrite" id="btn-overwrite-o" data-player="O" data-ability="overwrite" disabled>
+            <span class="ability-icon">⚡</span>
+            <span class="ability-name">OVERWRITE</span>
+            <span class="ability-cost">3 ⚡</span>
+          </button>
+          <button class="ability-btn ability-lockdown" id="btn-lockdown-o" data-player="O" data-ability="lockdown" disabled>
+            <span class="ability-icon">🛡️</span>
+            <span class="ability-name">LOCKDOWN</span>
+            <span class="ability-cost">2 ⚡</span>
+          </button>
+          <button class="ability-btn ability-void" id="btn-void-o" data-player="O" data-ability="void" disabled>
+            <span class="ability-icon">🌀</span>
+            <span class="ability-name">THE VOID</span>
+            <span class="ability-cost">4 ⚡</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ═══════ Void Line Selection Overlay ═══════ -->
+    <div id="void-overlay" class="hidden">
+      <p class="void-title">SELECT A LINE TO VOID</p>
+      <div class="void-buttons">
+        <button class="void-line-btn" data-line="row-0">Row 1</button>
+        <button class="void-line-btn" data-line="row-1">Row 2</button>
+        <button class="void-line-btn" data-line="row-2">Row 3</button>
+        <button class="void-line-btn" data-line="col-0">Col 1</button>
+        <button class="void-line-btn" data-line="col-1">Col 2</button>
+        <button class="void-line-btn" data-line="col-2">Col 3</button>
+      </div>
+    </div>
+
+    <!-- ═══════ RESTART ═══════ -->
+    <button id="restart-btn">⟳ NEW GAME</button>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
